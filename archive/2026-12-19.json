@@ -1,0 +1,36 @@
+{
+  "edition": "2026-12-19",
+  "judgment": "今日判断：周六窗口只有 ByteByteGo 第 237 期一篇周报。模型侧的主线是「家族化」——八家头部实验室都已把模型铺成文本、图像视频、音频、世界模型、机器人驾驶五类家族，分层命名却看不出各自适合什么，选型的承重点落在路由与评测；Agent 侧的主线是生产闭环——从 eval 集出发，把失败 trace 再灌回 eval 集。值得留意的方向：当模型家族变成一张按任务分档的价目表，路由器和能发现「够用」已失效的评测才是稀缺件。",
+  "recommendations": [
+    {
+      "title": "EP237: Top AI Lab Model Families",
+      "url": "https://blog.bytebytego.com/p/ep237-top-ai-lab-model-families",
+      "source": "ByteByteGo",
+      "verdict": "ByteByteGo 第 237 期周报用一张图谱把 8 家实验室的模型家族按文本、图像视频、音频、世界模型、机器人驾驶五类摊开，另配 Agent 上线十步、SSH 握手、Agent Skills 与六种 LLM 推理加速的速览。",
+      "score": 3,
+      "reason": "一张图看清八家 AI 实验室各自铺了哪些模型方向（Veo、Wan、GPT-Live、Lyria、Genie、Cosmos、GR00T、Alpamayo），并给出 Agent 从 eval 集到灰度上线、失败 trace 回灌评测的十步闭环；其余四节是 SSH、Agent Skills 与 LLM 推理优化的高密度速查。",
+      "key_points": [
+        "模型家族按五类盘点：LLM（Claude、GPT）、图像与视频（Google DeepMind 的 Veo、阿里的 Wan）、音频（OpenAI 的 GPT-Live、Google DeepMind 的 Lyria）、世界模型（Genie、NVIDIA Cosmos）、机器人与驾驶（NVIDIA GR00T、Alpamayo）",
+        "Agent 上线十步：产品负责人建 eval 集 → 工程师开发并评测 → 提示词/工具/配置进 GitHub → Actions 在变更上跑 eval 拦住失败 → 存入 agent registry → staging 沙箱 → 专家审 trace → 灰度部署 → 运维监控与回滚 → 坏 trace 回灌成新 eval 用例",
+        "Agent Skills 按需加载：长提示词会拖累模型表现，运行时常驻的只是轻量技能目录，模型选定技能后才把 SKILL.md 载入上下文",
+        "六种 LLM 推理加速：流式输出、FP8 等量化、连续批处理、前缀缓存、分页 KV 缓存、小模型起草加主模型一次前向验证的投机解码"
+      ],
+      "reading_cost": "约 6 分钟",
+      "full_analysis": "一句话判断：这不是单篇长文，而是 ByteByteGo 第 237 期系统设计周报的六段速览；最值得留下的是那张覆盖八家 AI 实验室的模型家族图谱，以及把 Agent 送进生产、再把失败 trace 写回评测集的十步流程。\n\n1. 模型家族图谱。文章把八家头部实验室的模型按用途分成五类：LLM（读写文本与代码）如 Anthropic 的 Claude、OpenAI 的 GPT；图像与视频如 Google DeepMind 的 Veo、阿里的 Wan；音频如 OpenAI 的 GPT-Live（语音）与 Google DeepMind 的 Lyria（音乐）；世界模型如 Google DeepMind 的 Genie 与 NVIDIA 的 Cosmos；机器人与自动驾驶如 NVIDIA 的 GR00T 与 Alpamayo。文章只列主要发布，并提醒部分实验室在其他类别也有模型。\n\n2. 关于命名的看法。文末两段写得挺准：模型家族本质上是一张按任务分档的「注意力价目表」——最贵的算力只花在任务能分出高下的地方，其余交给够用的模型；真正承重的是路由器，以及能判断「够用」何时悄悄失效的评测。作者也吐槽各家的分层命名看不出模型实际适合什么。\n\n3. Agent 上线十步。产品负责人从真实任务定义成功标准并建 eval 集 → AI 工程师搭 agent 并在 eval 上评测 → 达标后把提示词、工具和配置推上 GitHub → GitHub Actions 在变更上跑 eval、失败打回 → 通过则存进 agent registry → 部署到 staging 沙箱测试 → 专家审 trace 确认行为可接受 → 灰度部署 → 运维监控告警与回滚 → 把坏 trace 沉淀为新的 eval 用例。\n\n4. SSH 与 Agent Skills。SSH 一节梳理了 TCP 连接、版本与算法协商、密钥交换与主机签名核验（known_hosts）、双方各自推导会话密钥而不经网络传输、公钥认证与签名验证，强调私钥不出本机。Agent Skills 一节讲长提示词会拖累模型，运行时只挂轻量技能目录，模型选定技能后才把 SKILL.md 载入上下文并按说明执行脚本。\n\n5. 六种 LLM 推理优化：流式输出（把感知延迟变成首 token 时间）、量化（FP8 等低精度权重，省显存也更快）、连续批处理（空出槽位就塞新请求）、前缀缓存（复用相同 prompt 前缀的计算）、分页 KV 缓存（按固定大小块随序列增长分配，不预留整块显存）、投机解码（小模型起草多个 token，主模型一次前向验证）。\n\n我的推荐：花五分钟扫一遍即可，重点看模型家族图谱和 Agent 上线十步闭环；每一节都只给要点没有展开，想深入还得沿图谱找各自发布页。评分 3/5。",
+      "full_analysis_md": "一句话判断：这不是单篇长文，而是 ByteByteGo 第 237 期系统设计周报的六段速览；最值得留下的是那张覆盖八家 AI 实验室的模型家族图谱，以及把 Agent 送进生产、再把失败 trace 写回评测集的十步流程。\n\n1. 模型家族图谱。文章把八家头部实验室的模型按用途分成五类：LLM（读写文本与代码）如 Anthropic 的 Claude、OpenAI 的 GPT；图像与视频如 Google DeepMind 的 Veo、阿里的 Wan；音频如 OpenAI 的 GPT-Live（语音）与 Google DeepMind 的 Lyria（音乐）；世界模型如 Google DeepMind 的 Genie 与 NVIDIA 的 Cosmos；机器人与自动驾驶如 NVIDIA 的 GR00T 与 Alpamayo。文章只列主要发布，并提醒部分实验室在其他类别也有模型。\n\n2. 关于命名的看法。文末两段写得挺准：模型家族本质上是一张按任务分档的「注意力价目表」——最贵的算力只花在任务能分出高下的地方，其余交给够用的模型；真正承重的是路由器，以及能判断「够用」何时悄悄失效的评测。作者也吐槽各家的分层命名看不出模型实际适合什么。\n\n3. Agent 上线十步。产品负责人从真实任务定义成功标准并建 eval 集 → AI 工程师搭 agent 并在 eval 上评测 → 达标后把提示词、工具和配置推上 GitHub → GitHub Actions 在变更上跑 eval、失败打回 → 通过则存进 agent registry → 部署到 staging 沙箱测试 → 专家审 trace 确认行为可接受 → 灰度部署 → 运维监控告警与回滚 → 把坏 trace 沉淀为新的 eval 用例。\n\n4. SSH 与 Agent Skills。SSH 一节梳理了 TCP 连接、版本与算法协商、密钥交换与主机签名核验（known_hosts）、双方各自推导会话密钥而不经网络传输、公钥认证与签名验证，强调私钥不出本机。Agent Skills 一节讲长提示词会拖累模型，运行时只挂轻量技能目录，模型选定技能后才把 SKILL.md 载入上下文并按说明执行脚本。\n\n5. 六种 LLM 推理优化：流式输出（把感知延迟变成首 token 时间）、量化（FP8 等低精度权重，省显存也更快）、连续批处理（空出槽位就塞新请求）、前缀缓存（复用相同 prompt 前缀的计算）、分页 KV 缓存（按固定大小块随序列增长分配，不预留整块显存）、投机解码（小模型起草多个 token，主模型一次前向验证）。\n\n我的推荐：花五分钟扫一遍即可，重点看模型家族图谱和 Agent 上线十步闭环；每一节都只给要点没有展开，想深入还得沿图谱找各自发布页。评分 3/5。"
+    }
+  ],
+  "items": [
+    {
+      "url": "https://blog.bytebytego.com/p/ep237-top-ai-lab-model-families",
+      "title": "EP237: Top AI Lab Model Families",
+      "source": "ByteByteGo",
+      "summary": "Every top AI lab now offers a family of models, and most of them go beyond text.",
+      "published": "2026-12-19T16:31:17+00:00",
+      "rough_score": 4,
+      "rough_confidence": "medium",
+      "score_reason": "ByteByteGo 年终盘点：主流 AI 实验室的模型家族与多模态布局，信息密度高但属综述型内容",
+      "read_cost_min": null
+    }
+  ]
+}
